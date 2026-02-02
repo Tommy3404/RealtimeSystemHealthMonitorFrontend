@@ -1,10 +1,47 @@
-import Image from "next/image";
+import CpuChart from "./components/chart";
 import styles from "./page.module.css";
 
-export default function Home() {
+export default function Page() {
   return (
-    <div className={styles.home}>
-      
+    <div>
+      <div className={styles.header}>
+        <h1>FHNW Realtime System Health Monitor</h1>
+      </div>
+
+    <div className={styles.load}>
+        <h2>CPU Load</h2>
+        <CpuChart
+      perCorePercent={[35, 55, 20, 75, 60, 40, 50, 30]}
+      historyCpuLoad={[45, 48, 52, 50, 55, 53, 58, 60]}
+    />
+      </div>
+          <div className={styles.speed}>
+        <h2>CPU Speed</h2>
+      </div>
+      <div className={styles.temperature}>
+        <h2>CPU Temperature</h2>
+      </div>
+      <div className={styles.memory}>
+        <h2>Memory Usage</h2>
+      </div>
+      <div className={styles.diskusage}>
+        <h2>Disk Usage</h2>
+      </div>
+      <div className={styles.activity}>
+        <h2>Disk Activity</h2>
+      </div>
+      <div className={styles.network}>
+        <h2>Network Activity</h2>
+      </div>
+      <div className={styles.processes}>
+        <h2>Top Processes</h2>
+      </div>
+      <div className={styles.uptime}>
+        <h2>System Uptime</h2>
+      </div>
+      <div className={styles.datetime}>
+        <h2>Current Date & Time</h2>
+      </div>
     </div>
   );
 }
