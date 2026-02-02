@@ -1,4 +1,5 @@
 import CpuChart from "./components/chart";
+import SpeedChart from "./components/speedchart";
 import styles from "./page.module.css";
 
 export default function Page() {
@@ -15,8 +16,16 @@ export default function Page() {
       historyCpuLoad={[45, 48, 52, 50, 55, 53, 58, 60]}
     />
       </div>
+
           <div className={styles.speed}>
         <h2>CPU Speed</h2>
+
+        <SpeedChart data={[2.1, 3.4, 4.6]} />
+
+        <SpeedChart
+          data={[2.1, 3.4, 4.6]}
+          historyAvgGHz={[3.2, 3.3, 3.4, 3.5, 3.45]}
+        />
       </div>
       <div className={styles.temperature}>
         <h2>CPU Temperature</h2>
