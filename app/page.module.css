@@ -2,128 +2,52 @@
     
 }
 
-.header{
+/* .header{
     text-align: center;
     font-size: 2rem;
     font-weight: bold;
     background-color: gold;
     padding: 1rem;
+} */
+
+.header {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  background-color: gold;
+  padding: 1.5rem;
+  margin-bottom: 32px;   /* space before first chart */
 }
 
-.load{
-    font-size: 1.5rem;
-    text-decoration: underline;
-    font-weight: bold;
-    padding: 20px;
+
+.load,
+.speed,
+.temperature,
+.memory,
+.diskusage,
+.activity,
+.network,
+.processes,
+.uptime,
+.datetime {
+  font-size: 1.5rem;
+  text-decoration: underline;
+  font-weight: bold;
+
+  padding: 20px;
+  margin: 24px 0;
+  background: #f9f9f9;
+  border-radius: 12px;
 }
 
-.speed{
-    font-size: 1.5rem;
-    text-decoration: underline;
-    font-weight: bold;
-    padding: 20px;
-}
 
-.temperature{
-    font-size: 1.5rem;
-    text-decoration: underline;
-    font-weight: bold;
-    padding: 20px;
-}
+.section {
+  font-size: 1.5rem;
+  text-decoration: underline;
+  font-weight: bold;
 
-.memory{
-    font-size: 1.5rem;
-    text-decoration: underline;
-    font-weight: bold;
-    padding: 20px;
-}
-
-.diskusage{
-    font-size: 1.5rem;
-    text-decoration: underline;
-    font-weight: bold;
-    padding: 20px;
-}
-
-.activity{
-    font-size: 1.5rem;
-    text-decoration: underline;
-    font-weight: bold;
-    padding: 20px;
-}
-
-.network{
-    font-size: 1.5rem;
-    text-decoration: underline;
-    font-weight: bold;
-    padding: 20px;
-}
-
-.processes{
-    font-size: 1.5rem;
-    text-decoration: underline;
-    font-weight: bold;
-    padding: 20px;
-}
-
-.uptime{
-    font-size: 1.5rem;
-    text-decoration: underline;
-    font-weight: bold;
-    padding: 20px;
-}
-
-.datetime{
-    font-size: 1.5rem;
-    text-decoration: underline;
-    font-weight: bold;
-}
-
-.load{
-    font-size: 1.5rem;
-    text-decoration: underline;
-    font-weight: bold;
-    padding: 20px;
-}
-
-.load{
-    font-size: 1.5rem;
-    text-decoration: underline;
-    font-weight: bold;
-    padding: 20px;
-}
-
-.load{
-    font-size: 1.5rem;
-    text-decoration: underline;
-    font-weight: bold;
-    padding: 20px;
-}
-
-.load{
-    font-size: 1.5rem;
-    text-decoration: underline;
-    font-weight: bold;
-    padding: 20px;
-}
-
-.load{
-    font-size: 1.5rem;
-    text-decoration: underline;
-    font-weight: bold;
-    padding: 20px;
-}
-
-.load{
-    font-size: 1.5rem;
-    text-decoration: underline;
-    font-weight: bold;
-    padding: 20px;
-}
-
-.load{
-    font-size: 1.5rem;
-    text-decoration: underline;
-    font-weight: bold;
-    padding: 20px;
+  padding: 20px;
+  margin: 24px 0;          /* 👈 THIS creates space between charts */
+  background: #f9f9f9;     /* optional but looks nice */
+  border-radius: 12px;     /* optional */
 }

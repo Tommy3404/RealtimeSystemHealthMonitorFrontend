@@ -11,6 +11,7 @@ import {
   Legend,
 } from "chart.js";
 import { Chart } from "react-chartjs-2";
+import { ChartData } from "chart.js";
 
 ChartJS.register(
   CategoryScale,
@@ -23,9 +24,7 @@ ChartJS.register(
 );
 
 type SpeedChartProps = {
-  /** [minGHz, avgGHz, maxGHz] */
-  data: [number, number, number];
-  /** Optional history of avg GHz over time */
+  data: [number, number, number]; // [min, avg, max]
   historyAvgGHz?: number[];
 };
 
@@ -33,22 +32,23 @@ export default function SpeedChart({
   data,
   historyAvgGHz,
 }: SpeedChartProps) {
-  const [minGHz, avgGHz, maxGHz] = data;
+  const [min, avg, max] = data;
+  const hasHistory = historyAvgGHz && historyAvgGHz.length > 0;
 
-  const isHistory = historyAvgGHz && historyAvgGHz.length > 0;
-
-  const chartData = isHistory
+  const chartData: ChartData<"line" | "bar", number[], string> = hasHistory
     ? {
         labels: historyAvgGHz.map((_, i) => `T${i + 1}`),
         datasets: [
           {
-            type: "line" as const,
+            type: "line",
             label: "Avg CPU Speed (GHz)",
             data: historyAvgGHz,
+            borderColor: "#3b82f6",
+            backgroundColor: "rgba(59,130,246,0.15)",
             tension: 0.3,
             pointRadius: 2,
             borderWidth: 2,
-            fill: false,
+            fill: true,
           },
         ],
       }
@@ -56,39 +56,30 @@ export default function SpeedChart({
         labels: ["Min", "Avg", "Max"],
         datasets: [
           {
-            type: "bar" as const,
+            type: "bar",
             label: "CPU Speed (GHz)",
-            data: [minGHz, avgGHz, maxGHz],
+            data: [min, avg, max],
+            backgroundColor: [
+              "#22c55e", // min - green
+              "#3b82f6", // avg - blue
+              "#f97316", // max - orange
+            ],
             borderRadius: 6,
           },
         ],
       };
 
-  const options = {
-    responsive: true,
-    maintainAspectRatio: false,
-    scales: {
-      y: {
-        beginAtZero: true,
-        title: {
-          display: true,
-          text: "GHz",
-        },
-      },
-    },
-    plugins: {
-      legend: {
-        display: true,
-      },
-    },
-  };
-
   return (
     <div style={{ height: 260 }}>
       <Chart
-        type={isHistory ? "line" : "bar"}
+        type={hasHistory ? "line" : "bar"}
         data={chartData}
-        options={options}
+        options={{
+          responsive: true,
+          scales: {
+            y: { title: { display: true, text: "GHz" } },
+          },
+        }}
       />
     </div>
   );
